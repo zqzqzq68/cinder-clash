@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinder Clash — Rooftop Rumble</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #160d1f;
+    color: #ffe9c4;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  h1 {
+    margin: 0;
+    font-size: 22px;
+    letter-spacing: 2px;
+  }
+  h1 span { color: #ffb02e; }
+  canvas {
+    display: block;
+    width: min(960px, 96vw);
+    height: auto;
+    border: 2px solid #4a3040;
+    border-radius: 8px;
+    background: #241536;
+  }
+  .help {
+    max-width: 960px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: rgba(255, 233, 196, 0.75);
+    text-align: center;
+  }
+  .help b { color: #ffe9c4; }
+  #status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <h1>CINDER CLASH <span>— Rooftop Rumble</span></h1>
+  <canvas id="game" width="960" height="540" aria-label="Cinder Clash fighting game canvas"></canvas>
+  <p class="help">
+    <b>Player 1 (Ember):</b> A/D move · W jump · S block · F jab · G kick · H special &nbsp;|&nbsp;
+    <b>Player 2 (Gale):</b> ←/→ move · ↑ jump · ↓ block · , jab · . kick · / special<br>
+    Enter starts a 2-player match (or click a mode) · R rematches after a match · M mutes.<br>
+    First to 2 round wins takes the match. Blocking stops all but 1 chip damage.
+    Landing hits builds meter — at 50, your special is ready.
+  </p>
+  <p id="status" role="status" aria-live="polite">Cinder Clash title screen.</p>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
